@@ -7,6 +7,7 @@ using System;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace jsonvalidate
@@ -35,6 +36,8 @@ namespace jsonvalidate
                         {
                             Console.Error.WriteLine(str);
                         }
+			    
+			Environment.ExitCode = results.Errors.Count;
 
                         return -1;
                     }
@@ -50,6 +53,8 @@ namespace jsonvalidate
                 {
                     while (ex != null)
                     {
+			Environment.ExitCode = Marshal.GetHRForException(ex);
+
                         Console.Error.WriteLine($"{ex.GetType().Name}: {ex.Message}");
                         ex = ex.InnerException;
                     }
@@ -77,7 +82,9 @@ namespace jsonvalidate
                             {
                                 Console.Error.WriteLine(str);
                             }
-
+			    
+			    Environment.ExitCode = results.Errors.Count;
+ 			    
                             continue;
                         }
 
@@ -98,7 +105,13 @@ namespace jsonvalidate
                     {
                         Console.Error.WriteLine($"Errors in '{arg}'");
 
-                        Console.Error.WriteLine(ex.ToString());
+			while (ex != null)
+			{
+			    Environment.ExitCode = Marshal.GetHRForException(ex);
+
+			    Console.Error.WriteLine($"{ex.GetType().Name}: {ex.Message}");
+			    ex = ex.InnerException;
+			}
                     }
 
                 }

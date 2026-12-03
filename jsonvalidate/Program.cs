@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -95,6 +96,8 @@ namespace jsonvalidate
                 {
                     while (ex != null)
                     {
+			Environment.ExitCode = Marshal.GetHRForException(ex);
+
                         Console.Error.WriteLine(ex.GetType().Name + ": " + ex.Message);
                         ex = ex.InnerException;
                     }
@@ -113,8 +116,11 @@ namespace jsonvalidate
                     catch (Exception ex)
                     {
                         Console.Error.WriteLine("Errors in '" + arg + "'");
+
                         while (ex != null)
                         {
+			    Environment.ExitCode = Marshal.GetHRForException(ex);
+
                             Console.Error.WriteLine(ex.GetType().Name + ": " + ex.Message);
                             ex = ex.InnerException;
                         }

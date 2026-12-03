@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.InteropServices;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -20,6 +21,8 @@ namespace xmlvalidate
                 {
                     while (ex != null)
                     {
+			Environment.ExitCode = Marshal.GetHRForException(ex);
+
                         Console.Error.WriteLine($"{ex.GetType().Name}: {ex.Message}");
                         ex = ex.InnerException;
                     }
@@ -39,6 +42,8 @@ namespace xmlvalidate
                         Console.Error.WriteLine($"Errors in {arg}");
                         while (ex != null)
                         {
+			    Environment.ExitCode = Marshal.GetHRForException(ex);
+			    
                             Console.Error.WriteLine($"{ex.GetType().Name}: {ex.Message}");
                             ex = ex.InnerException;
                         }
