@@ -2,6 +2,8 @@
 
 Small command-line tools for parsing and formatting XML and JSON, converting between them, and compiling and running legacy JScript.NET source.
 
+Development guidance: [AGENTS.md](AGENTS.md), [BUILD.md](BUILD.md), [CONTRIBUTING.md](CONTRIBUTING.md), [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Tools
 
 | Tool | Purpose | Input |
@@ -16,7 +18,9 @@ XML and JSON validation here means parsing the input with the respective parser.
 
 ## Build
 
-For the modern XML and JSON tools, install the .NET 10 SDK and build the individual projects from the repository root:
+For the modern XML and JSON tools, install the .NET 11 SDK for the current
+project restore graph and build the individual projects from the repository root.
+The following examples select .NET 10:
 
 ```sh
 dotnet build xmlvalidate/xmlvalidate.csproj -c Release -f net10.0
@@ -25,7 +29,7 @@ dotnet build jsonvalidate/jsonvalidate.csproj -c Release -f net10.0
 
 The shared [Directory.Build.props](Directory.Build.props) places these outputs in `Release/net10.0/`. Run the DLLs with `dotnet` as shown below. The modern targets use managed XML/JSON APIs and do not require Windows-specific components.
 
-Both projects declare `net35`, `net40`, `netstandard2.0`, `net8.0`, `net9.0`, and `net10.0` targets. The .NET Standard target describes an API compatibility surface, not a standalone runtime. `jsonvalidate` references the `Newtonsoft.Json` NuGet package with a wildcard version.
+Both projects declare `net35`, `net40`, `netstandard2.0`, `net8.0`, `net9.0`, `net10.0`, and `net11.0` targets. The .NET Standard target describes an API compatibility surface, not a standalone runtime. `jsonvalidate` references the `Newtonsoft.Json` NuGet package with a wildcard version.
 
 The solution also includes `jsvalidate`, which targets .NET Framework 2.0 and 4.0 and references `Microsoft.JScript` and `Newtonsoft.Json`. Building and running this legacy tool requires a Windows .NET Framework environment with the corresponding reference assemblies and JScript compiler support. A full solution build therefore has additional requirements beyond the modern XML and JSON projects.
 
