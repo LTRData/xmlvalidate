@@ -71,3 +71,7 @@ Use one document per invocation when redirecting output to a file. Multiple docu
 The XML and JSON tools write parsing and conversion errors to standard error, but caught errors do **not** set a failing process exit code. Check diagnostics when using them in scripts; a zero exit code alone does not establish that the input was valid.
 
 `jsvalidate` also has inconsistent error exit behavior: compiler errors from standard input return a failure code, while several argument-processing and exception paths return zero. Its output can include both compiler messages and output from the executed program.
+
+## License
+
+Original source code and documentation by LTR Data are licensed under the [MIT License](LICENSE). Existing copyright notices remain applicable. Third-party code, assets, binaries and dependencies are not relicensed by this grant and retain their own terms.
