@@ -24,7 +24,7 @@ tools:
     toolsets: [repos, pull_requests]
 
 safe-outputs:
-  staged: true
+  staged: false
   require-agent-success: true
   report-failure-as-issue: false
   report-missing-tool: false
