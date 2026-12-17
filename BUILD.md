@@ -1,6 +1,6 @@
 # Building and verifying xmlvalidate
 
-Use a .NET 11 SDK for the current XML/JSON project restore graph, which declares net35, net40, netstandard2.0 and net8.0 through net11.0. Select a runnable target and install the matching runtime. .NET Standard is an API compatibility target, not a standalone runtime. Legacy targets need the appropriate reference assemblies.
+Use a .NET 11 SDK for the current XML/JSON project restore graph, which declares net35, net40, netstandard2.0, net10.0 and net11.0. Select a runnable target and install the matching runtime. .NET Standard is an API compatibility target, not a standalone runtime. Legacy targets need the appropriate reference assemblies.
 
 ```sh
 dotnet build xmlvalidate/xmlvalidate.csproj -c Release -f net11.0
