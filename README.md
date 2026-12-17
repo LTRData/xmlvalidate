@@ -29,7 +29,7 @@ dotnet build jsonvalidate/jsonvalidate.csproj -c Release -f net10.0
 
 The shared [Directory.Build.props](Directory.Build.props) places these outputs in `Release/net10.0/`. Run the DLLs with `dotnet` as shown below. The modern targets use managed XML/JSON APIs and do not require Windows-specific components.
 
-Both projects declare `net35`, `net40`, `netstandard2.0`, `net8.0`, `net9.0`, `net10.0`, and `net11.0` targets. The .NET Standard target describes an API compatibility surface, not a standalone runtime. `jsonvalidate` references the `Newtonsoft.Json` NuGet package with a wildcard version.
+Both projects declare `net35`, `net40`, `netstandard2.0`, `net10.0`, and `net11.0` targets. The .NET Standard target describes an API compatibility surface, not a standalone runtime. `jsonvalidate` references the `Newtonsoft.Json` NuGet package with a wildcard version.
 
 The solution also includes `jsvalidate`, which targets .NET Framework 2.0 and 4.0 and references `Microsoft.JScript` and `Newtonsoft.Json`. Building and running this legacy tool requires a Windows .NET Framework environment with the corresponding reference assemblies and JScript compiler support. A full solution build therefore has additional requirements beyond the modern XML and JSON projects.
 
